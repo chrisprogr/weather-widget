@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Widget - OpenWeatherMap API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Live Weather Widget</h1>
+            <div class="description">
+                <p>This weather widget displays real-time weather information using the OpenWeather API.</p>
+            </div>
+        </div>
+        
+        <div class="setup-guide" id="setup-guide">
+            <h2>How to Set Up Your OpenWeatherMap API</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Go to <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap.org</a> and sign up for a free account.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Verify Email</h3>
+                    <p>Check your email and verify your account (required for API activation).</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get API Key</h3>
+                    <p>Go to <a href="https://home.openweathermap.org/api_keys" target="_blank">API Keys section</a> and copy your default key.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Activation</h3>
+                    <p>Wait up to 2 hours for your API key to activate (usually takes 10-30 minutes).</p>
+                </div>
+            </div>
+            
+            <div class="api-key-input">
+                <input type="text" id="api-key" placeholder="Paste your OpenWeatherMap API key here">
+                <button id="save-api-key">Save API Key</button>
+            </div>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">Your API key is stored locally in your browser and never sent to any server except OpenWeatherMap.</p>
+        </div>
+        
+        <div class="widget-container">
+            <div class="weather-widget">
+                <div class="location">
+                    <svg class="location-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="currentColor"/>
+                    </svg>
+                    <h2 class="city-name">New York</h2>
+                    <span class="country">US</span>
+                </div>
+                
+                <div class="current-weather">
+                    <div class="temperature">22°C</div>
+                    <img class="weather-icon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="Weather Icon">
+                </div>
+                
+                <div class="weather-description">Clear Sky</div>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value">24°C</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value">65%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value">5.1 m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Pressure</span>
+                        <span class="detail-value">1012 hPa</span>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="city-input" placeholder="Enter city name">
+                        <button id="search-btn">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">Enter your API key above to load weather data</div>
+        <div class="error" id="error" style="display: none;"></div>
+        
+        <div class="refresh-info">
+            Data updates automatically. Free tier allows 1,000 calls per day.
+            <br>
+            <button id="show-setup" style="margin-top: 10px; padding: 5px 10px; background: transparent; color: white; border: 1px solid white; border-radius: 5px; cursor: pointer;">Show Setup Instructions</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
